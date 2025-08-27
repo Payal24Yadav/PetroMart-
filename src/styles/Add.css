@@ -1,0 +1,287 @@
+.add-page {
+    min-height: 92vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background: linear-gradient(120deg, #f4f5f7 0%, #e8fdf0 100%);
+    padding-top: 30px;
+    box-sizing: border-box;
+}
+
+/* Title */
+.page-title {
+    text-align: center;
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 35px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    /* Gradient Text */
+    background: linear-gradient(135deg, #2d7a50, #3cb371);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    position: relative;
+    display: inline-block;
+
+}
+
+
+
+
+.page-title:hover {
+    text-shadow: 0 0 10px rgba(45, 122, 80, 0.4);
+}
+
+/* Form container */
+.item-form {
+
+    width: 100%;
+    max-width: 750px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 0px;
+}
+
+/* Inputs, Select, Textarea, Upload */
+.item-form input,
+.item-form select,
+.item-form textarea,
+.upload-box {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #c8c8c8;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background: #f7fff9;
+    /* Light greenish background */
+    transition: 0.3s ease;
+}
+
+/* Focus effect */
+.item-form input:focus,
+.item-form select:focus,
+.item-form textarea:focus {
+    border-color: #2d7a50;
+    outline: none;
+    box-shadow: 0 0 6px rgba(45, 122, 80, 0.25);
+    background: #ffffff;
+    /* focus pe white */
+}
+
+/* Placeholder style */
+.item-form input::placeholder,
+.item-form textarea::placeholder {
+    color: #888;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    transition: 0.3s ease;
+}
+
+/* Focus hone par placeholder animate */
+.item-form input:focus::placeholder,
+.item-form textarea:focus::placeholder {
+    color: #2d7a50;
+    transform: translateX(3px);
+    opacity: 0.8;
+}
+
+/* Upload Box (same size as input) */
+.upload-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    cursor: pointer;
+}
+
+.upload-box:hover {
+    border-color: #2d7a50;
+    background: #f1fff7;
+    color: #2d7a50;
+}
+
+/* Textarea full row */
+.item-form textarea {
+    grid-column: span 2;
+    height: 120px;
+    resize: none;
+}
+
+/* Button full row */
+/* Button full row */
+.item-form button {
+    grid-column: span 2;
+    padding: 15px;
+    background: linear-gradient(135deg, #2d7a50, #3cb371);
+    /* Gradient */
+    color: white;
+    border: none;
+    font-size: 17px;
+    border-radius: 50px;
+    /* Rounded pill shape */
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    transition: all 0.35s ease;
+    box-shadow: 0 4px 12px rgba(45, 122, 80, 0.3);
+    text-transform: uppercase;
+    margin-bottom: 0px;
+}
+
+/* Hover Effect */
+.item-form button:hover {
+    background: linear-gradient(135deg, #24643f, #2d7a50);
+    transform: translateY(-3px) scale(1.03);
+    /* lift + zoom */
+    box-shadow: 0 6px 16px rgba(36, 100, 63, 0.45);
+}
+
+/* Active/Click Effect */
+.item-form button:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 6px rgba(36, 100, 63, 0.3);
+}
+
+/* Inline Error Messages */
+.input-container {
+    display: flex;
+    flex-direction: column;
+    /* Input + error vertically */
+    width: 100%;
+}
+
+
+.error-msg {
+    grid-column: span 2;
+    /* Full width under the field */
+    color: #e74c3c;
+    /* Red color */
+    font-size: 13px;
+    margin-top: 4px;
+    font-weight: 500;
+    padding-left: 10px;
+}
+
+.preview-box {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.preview-img {
+    max-width: 120px;
+    max-height: 120px;
+
+    object-fit: cover;
+}
+
+
+
+/* Add subtle glowing border animation */
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px #2d7a50, 0 0 10px #3cb371;
+    }
+
+    50% {
+        box-shadow: 0 0 12px #2d7a50, 0 0 20px #3cb371;
+    }
+
+    100% {
+        box-shadow: 0 0 5px #2d7a50, 0 0 10px #3cb371;
+    }
+}
+
+.item-form button:focus {
+    animation: glow 1.5s infinite alternate;
+    outline: none;
+}
+
+/* Responsive Design */
+
+/* Tablet (≤ 992px) */
+@media (max-width: 992px) {
+    .page-title {
+        font-size: 32px;
+    }
+
+    .item-form {
+        max-width: 600px;
+        gap: 18px;
+    }
+}
+
+/* Mobile (≤ 768px) */
+@media (max-width: 768px) {
+    .add-page {
+        padding: 25px 15px;
+    }
+
+    .page-title {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .item-form {
+        grid-template-columns: 1fr;
+        /* single column */
+        gap: 16px;
+    }
+
+    .item-form textarea,
+    .item-form button {
+        grid-column: span 1;
+        /* full width in single column */
+    }
+
+    .item-form input,
+    .item-form select,
+    .item-form textarea {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+
+    .item-form button {
+        font-size: 15px;
+        padding: 12px;
+    }
+}
+
+/* Small Mobile (≤ 480px) */
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 24px;
+        letter-spacing: 1px;
+    }
+
+    .item-form {
+        gap: 12px;
+    }
+
+    .item-form input,
+    .item-form select,
+    .item-form textarea {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .item-form button {
+        font-size: 14px;
+        padding: 10px;
+        border-radius: 30px;
+        /* thoda chhota pill shape */
+    }
+}
+
+/* Mobile & Responsive Adjustments */
+@media (max-width: 768px) {
+    .error-msg {
+        grid-column: span 1;
+        /* Single column layout */
+    }
+}

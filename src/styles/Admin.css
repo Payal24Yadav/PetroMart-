@@ -1,0 +1,207 @@
+/* Dashboard layout */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(120deg, #f4f5f7 0%, #e8fdf0 100%);
+
+}
+
+/* Admin Sidebar */
+.sidebar {
+    width: 220px;
+    background-color: #96cf9a;
+    color: rgb(83, 80, 80);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+
+    /* Fixed sidebar */
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    transition: width 0.3s ease;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: black;
+    padding: 12px 20px;
+    border-radius: 0;
+    /* sab reset */
+    border-top-left-radius: 20px;
+    /* 👈 top left */
+    border-bottom-left-radius: 20px;
+    /* 👈 bottom left */
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    border-left: 4px solid transparent;
+    font-size: 0.95rem;
+}
+
+
+.sidebar a.active {
+    background: linear-gradient(120deg, #f4f5f7 0%, #e8fdf0 100%);
+}
+
+
+/* Main content ko shift karne ke liye */
+.main-content {
+    margin-left: 100px;
+    /* default sidebar width */
+    padding: 20px;
+    flex: 1;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    /* Push image to the bottom */
+    text-align: center;
+    padding: 15px 0;
+}
+
+.sidebar-bottom img {
+    width: 200px;
+    /* image size adjust */
+    height: 150px;
+    border-radius: 50%;
+    /* circle shape */
+    object-fit: cover;
+}
+
+
+
+/* Logout button special styling */
+.logout-btn {
+    text-decoration: none;
+    padding: 12px 20px;
+    margin-left: 10px;
+    border: none;
+    outline: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    font-size: 0.95rem;
+    background: none;
+    /* ← default background hata do */
+    cursor: pointer;
+    border-left: 4px solid transparent;
+    /* same as sidebar a */
+}
+
+.logout-btn:focus {
+    outline: none;
+    /* focus hone par bhi koi border/outline na aaye */
+}
+
+
+
+.logout-btn.active {
+    background: linear-gradient(120deg, #f4f5f7 0%, #e8fdf0 100%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .sidebar-bottom img {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar-bottom img {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* Tablet view */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .main-content {
+        margin-left: 180px;
+    }
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+        /* collapse mode */
+        align-items: center;
+    }
+
+    .sidebar h2 {
+        display: none;
+        /* hide title */
+    }
+
+    .sidebar a {
+        justify-content: center;
+        padding: 12px;
+        font-size: 0;
+        /* hide text */
+    }
+
+    .sidebar a svg {
+        font-size: 20px;
+        /* show only icon */
+    }
+
+    .main-content {
+        margin-left: 60px;
+        /* only icons sidebar */
+    }
+}
+
+/* Very small screen */
+@media (max-width: 480px) {
+    .sidebar {
+        width: 50px;
+    }
+
+    .sidebar a svg {
+        font-size: 18px;
+    }
+
+    .main-content {
+        margin-left: 50px;
+        padding: 10px;
+    }
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+    .logout-btn {
+        justify-content: center;
+        padding: 12px;
+        font-size: 0;
+        /* 👈 text hide */
+    }
+
+    .logout-btn svg {
+        font-size: 20px;
+        /* 👈 sirf icon show */
+    }
+}
+
+/* Very small screen */
+@media (max-width: 480px) {
+    .logout-btn svg {
+        font-size: 18px;
+    }
+}

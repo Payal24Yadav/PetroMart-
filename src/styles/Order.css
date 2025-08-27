@@ -1,0 +1,172 @@
+.orders-page {
+    min-height: 100vh;
+    padding: 30px;
+    background: #f4f7f9;
+    margin-left: 100px;
+    /* Sidebar width ke hisab se */
+    transition: margin-left 0.3s ease;
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #2a5d2f;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.order-card {
+    background: #e7eceb;
+    padding: 20px;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+    /* deeper shadow */
+}
+
+.order-card h3 {
+    margin-bottom: 5px;
+
+
+    font-size: 1.3rem;
+    font-weight: bold;
+    position: relative;
+    overflow: hidden;
+
+    /* Gradient text */
+    background: linear-gradient(90deg, #2e7d32, #4caf50, #81c784);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* Smooth gradient animation */
+    animation: gradientMove 3s infinite linear;
+
+    /* Optional shadow for depth */
+    text-shadow: 1px 1px 6px rgba(46, 125, 50, 0.6);
+    transition: all 0.3s ease;
+}
+
+.order-card p strong {
+    font-weight: normal;
+    /* Bold hatake normal kar diya */
+    color: inherit;
+    /* Parent text color ke saath match kare */
+}
+
+.order-card p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.4;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    /* Gradient effect on text */
+    background: linear-gradient(90deg, #000000, #333333, #555555);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* Optional subtle shadow for depth */
+    text-shadow: 0.5px 0.5px 2px rgba(0, 0, 0, 0.1);
+
+    /* Smooth gradient animation */
+    animation: gradientMove 4s infinite linear;
+}
+
+/* Gradient animation keyframes */
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+.status.pending {
+    color: #ff4d4f;
+    /* red */
+    font-weight: 600;
+    background: none;
+    /* gradient hatado */
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: unset;
+}
+
+.status.completed {
+    color: #2a5d2f;
+    /* green */
+    font-weight: 600;
+    background: none;
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: unset;
+}
+
+
+/* Media Queries for responsiveness */
+@media (max-width: 1024px) {
+    .orders-page {
+        margin-left: 80px;
+        /* tablet ke liye */
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .orders-page {
+        margin-left: 0;
+        /* mobile pe sidebar top ya collapse */
+        padding: 15px;
+    }
+
+    .page-title {
+        font-size: 1.6rem;
+    }
+
+    .order-card p {
+        font-size: 0.9rem;
+    }
+
+    .orders-grid {
+        grid-template-columns: 1fr;
+        /* ek column me stack */
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+    }
+
+    .order-card {
+        padding: 15px;
+    }
+
+    .order-card h3 {
+        font-size: 1rem;
+    }
+
+    .order-card p {
+        font-size: 0.85rem;
+    }
+
+    button.danger {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+}
